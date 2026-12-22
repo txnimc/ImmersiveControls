@@ -1,0 +1,84 @@
+# The screen at every GUI scale and at the smallest window the game allows, with 300 more actions than usual.
+until chunks
+java clean
+java many 330
+java options
+until screen OptionsScreen
+java hover nowhere
+java vanilla options.controls
+until screen ControlsMenuScreen within 40
+java actions_shown 330
+java button 100%
+java scale 1
+wait 10
+shot scale1
+java scale 2
+wait 10
+shot scale2
+java key key.keyboard.h
+java search action 12
+wait 10
+shot scale2_dialog
+java button Done
+java scale 3
+wait 10
+shot scale3
+java key key.keyboard.h
+wait 10
+shot scale3_dialog
+java button Done
+java button 60%
+wait 10
+shot scale3_60
+java button 100%
+java button Settings
+java hover setting sneak
+wait 10
+shot scale3_settings
+java hover nowhere
+java button Keybinds
+java size 960x720
+java scale 3
+wait 20
+# 320x240, the least the game goes to
+shot least
+java button 60%
+wait 10
+shot least_60
+java search made
+wait 10
+shot least_search
+java search nothing
+java key key.keyboard.h
+wait 10
+shot least_dialog
+java action jump
+java button Done
+wait 10
+java button Reset Keybinds
+wait 10
+shot least_reset
+java type_key key.keyboard.escape
+java button Settings
+java hover setting sneak
+wait 10
+shot least_settings
+java hover off
+java button Keybinds
+java button 100%
+java size 1920x1080
+java scale 0
+wait 20
+shot full_auto
+java scale 2
+wait 10
+shot full_2
+java scale 4
+wait 10
+shot full_4
+java size 1280x720
+java scale 2
+java clean
+close
+until screen none within 40
+logged director_ran /\[playtest\] finished/

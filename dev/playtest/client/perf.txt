@@ -1,0 +1,38 @@
+# What the open screen costs with 330 more actions, against the game's own controls screen.
+until chunks
+java clean
+java many 330
+java scale 2
+java options
+until screen OptionsScreen
+java vanilla options.controls
+until screen ControlsMenuScreen within 40
+java hover nowhere
+until calm
+perf start warmup
+wait 200
+perf stop
+perf start keyboard
+wait 200
+perf stop
+java key key.keyboard.h
+wait 20
+perf start dialog
+wait 200
+perf stop
+java button Done
+java button Settings
+wait 20
+perf start settings
+wait 200
+perf stop
+java button Vanilla Controls
+wait 20
+perf start vanilla
+wait 200
+perf stop
+java hover off
+java clean
+budget keyboard mod_frame <= 1
+budget dialog mod_frame <= 1
+budget settings mod_frame <= 1

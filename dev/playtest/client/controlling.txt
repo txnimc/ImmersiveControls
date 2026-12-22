@@ -1,0 +1,19 @@
+# With Controlling installed (added to deps.dev_mods_client for the run): its screen still opens from ours.
+until chunks
+java mod_present controlling
+java clean
+java scale 2
+java options
+until screen OptionsScreen
+java vanilla options.controls
+until screen ControlsMenuScreen within 40
+wait 5
+java button Vanilla Keybinds
+until screen NewKeyBindsScreen within 40
+wait 10
+shot controlling
+java vanilla gui.done
+until screen ControlsMenuScreen within 40
+java clean
+close
+until screen none within 40

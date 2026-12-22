@@ -1,39 +1,148 @@
-# Client smoke test, run by the mod's playtest director inside the real game (dev/playtest/README.md).
-# The world is a superflat one made by the dedicated server: grass at y -61, so players stand at y -60.
-
+# Opens the screen the way a player does and uses everything on it. Clicks go through the game's mouse handler.
 until chunks
-hud off
-cmd time set 6000
-cmd weather clear
-[>=1.21.11] cmd gamerule advance_time false
-[<1.21.11] cmd gamerule doDaylightCycle false
-cmd gamemode creative @a
-cmd tp @a 0.5 -60 0.5 -90 0
-until still
-
-java mod_loaded
-check flat_world execute if block 0 -61 0 minecraft:grass_block
-screen no_screen_open none
-
-camera back
+java clean
+java scale 2
+java options
+until screen OptionsScreen
+java hover nowhere
+java vanilla options.controls
+until screen ControlsMenuScreen within 40
+screen opened ControlsMenuScreen
+java button 100%
 wait 10
-shot third_person
+shot 100
 
-# walk east for a second with the real movement key
-camera first
-look -90 0
-hold forward 20
-wait 30
-check walked execute if entity @p[x=2,y=-62,z=-1,dx=12,dy=5,dz=2]
-shot first_person
+java state key.keyboard.w one
+java state key.keyboard.f12 unused
+java hover key key.keyboard.w
+wait 10
+shot hover
+java hover nowhere
 
-# open and close the inventory with its key binding
-press inventory
-until screen CreativeModeInventoryScreen within 40
-screen inventory_open CreativeModeInventoryScreen
-shot inventory
+java button 75%
+wait 10
+shot 75
+java button 60%
+wait 10
+shot 60
+java button 100%
+
+# bind: jump goes from space to G
+java key key.keyboard.g
+java dialog key.keyboard.g
+wait 10
+shot dialog_empty
+java hover action jump
+wait 10
+shot dialog
+java hover nowhere
+java action jump
+java bound jump key.keyboard.g
+java state key.keyboard.space unused
+wait 5
+shot dialog_bound
+java button Undo
+java bound jump key.keyboard.space
+java action jump
+java type_key key.keyboard.escape
+java dialog none
+screen still_open ControlsMenuScreen
+
+# a conflict: inventory on G too
+java type_key key.keyboard.g
+java dialog key.keyboard.g
+java action inventory
+java state key.keyboard.g conflict
+wait 10
+shot dialog_conflict
+java button Done
+wait 5
+shot conflict
+java button 1 key with
+wait 10
+shot conflict_step
+java button Conflict 1
+java key key.keyboard.g
+java action jump
+java action inventory
+java not_state key.keyboard.g conflict
+java button Done
+wait 10
+java button No conflicts
+
+# Forge and NeoForge: a modifier is set, and stays when the action moves to another key as it is
+java key key.keyboard.j
+wait 5
+java with Alt
+wait 5
+java action jump
+java modifier jump ALT
+wait 10
+shot dialog_modifier
+java button Done
+java key key.keyboard.k
+wait 5
+java action jump
+java modifier jump ALT
+java state key.keyboard.k one
+java state key.keyboard.j unused
+java button Done
+
+# search, and moving an action to another key
+java search drop
+wait 10
+shot search
+java search nothing
+java pick swapOffhand
+wait 5
+shot pick
+java type_key key.keyboard.y
+java state key.keyboard.y one
+java dialog none
+
+# the game's own screens
+java button Vanilla Keybinds
+until screen KeyBindsScreen within 40
+wait 10
+shot vanilla_keybinds
+java type_key key.keyboard.escape
+until screen ControlsMenuScreen within 40
+
+wait 10
+java button Reset Keybinds
+java dialog confirm
+wait 10
+shot reset
+java button Reset
+java dialog none
+java bound jump key.keyboard.space
+java bound inventory key.keyboard.e
+
+java button Settings
+java settings_shown 8
+wait 10
+shot settings
+java hover setting sneak
+wait 10
+shot settings_hover
+java hover nowhere
+java saved toggleCrouch false
+java setting sneak
+java saved toggleCrouch true
+java setting sensitivity
+java sensitivity_over 0.9
+wait 10
+shot settings_changed
+java button Vanilla Controls
+until screen ControlsScreen within 40
+wait 5
+shot vanilla_controls
+java type_key key.keyboard.escape
+until screen ControlsMenuScreen within 40
+java button Done
+until screen OptionsScreen within 40
+java hover off
+java clean
 close
 until screen none within 40
-screen inventory_closed none
-
 logged director_ran /\[playtest\] finished/
