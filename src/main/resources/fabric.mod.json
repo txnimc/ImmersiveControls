@@ -8,7 +8,7 @@
   "contact": { "homepage": "${homepage}" },
   "license": "${license}",
   "icon": "assets/readablecontrols/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "main": ["ol1v3.readablecontrols.platform.fabric.FabricEntry"],
     "client": ["ol1v3.readablecontrols.platform.fabric.FabricClientEntry"]
@@ -17,6 +17,8 @@
   "depends": {
     "fabricloader": ">=${fabric_loader}",
     "minecraft": "${mc_range}",
-    "java": ">=${java}"
+    "java": ">=${java}",
+    "txnilib": ">=2.0.0",
+    "fabric-api": "*"
   }
 }

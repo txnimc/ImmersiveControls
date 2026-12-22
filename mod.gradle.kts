@@ -28,3 +28,11 @@ val t = extra["target"] as ModTarget
 //         t.modConfiguration("implementation")("net.fabricmc.fabric-api:fabric-api:${t.prop("deps.fabric_api")}")
 //     }
 // }
+
+repositories {
+    // TxniLib and the other ol1v3 mods (group dev.ol1v3)
+    maven("https://maven.ol1v3.dev/releases") {
+        name = "ol1v3"
+        content { includeGroup("dev.ol1v3") }
+    }
+}
