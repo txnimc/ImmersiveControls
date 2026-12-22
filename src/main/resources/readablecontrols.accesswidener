@@ -1,0 +1,25 @@
+accessWidener v2 named
+
+accessible field net/minecraft/client/KeyMapping key Lcom/mojang/blaze3d/platform/InputConstants$Key;
+
+accessible field net/minecraft/client/OptionInstance caption Lnet/minecraft/network/chat/Component;
+accessible field net/minecraft/client/OptionInstance toString Ljava/util/function/Function;
+accessible field net/minecraft/client/OptionInstance tooltip Lnet/minecraft/client/OptionInstance$TooltipSupplier;
+#? if <26.4 {
+accessible class net/minecraft/client/OptionInstance$SliderableValueSet
+accessible class net/minecraft/client/OptionInstance$CycleableValueSet
+accessible field net/minecraft/client/gui/components/Tooltip message Lnet/minecraft/network/chat/Component;
+#?}
+#? if >=26.4 {
+accessible field net/minecraft/client/gui/components/Tooltip messages Ljava/util/List;
+#?}
+
+#? if >=1.21 {
+accessible field net/minecraft/client/gui/screens/options/OptionsSubScreen lastScreen Lnet/minecraft/client/gui/screens/Screen;
+accessible method net/minecraft/client/gui/screens/options/controls/ControlsScreen options (Lnet/minecraft/client/Options;)[Lnet/minecraft/client/OptionInstance;
+accessible method net/minecraft/client/gui/screens/options/MouseSettingsScreen options (Lnet/minecraft/client/Options;)[Lnet/minecraft/client/OptionInstance;
+#?}
+#? if <1.21 {
+accessible field net/minecraft/client/gui/screens/OptionsSubScreen lastScreen Lnet/minecraft/client/gui/screens/Screen;
+accessible method net/minecraft/client/gui/screens/MouseSettingsScreen options (Lnet/minecraft/client/Options;)[Lnet/minecraft/client/OptionInstance;
+#?}

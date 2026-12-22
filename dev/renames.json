@@ -1,1 +1,10 @@
-[]
+[
+  {"regex": "\\bGuiGraphicsExtractor\\b", "to": "GuiGraphics", "when": "<26.1"},
+  {"from": "g.text(", "to": "g.drawString(", "when": "<26.1"},
+  {"from": "g.outline(", "to": "g.renderOutline(", "when": "<26.1"},
+  {"from": ".gui.setScreen(", "to": ".setScreen(", "when": "<26.3"},
+  {"from": ".gui.screen()", "to": ".screen", "when": "<26.3"},
+  {"from": "Type.KEYBOARD", "to": "Type.KEYSYM", "when": "<26.4"},
+  {"from": "net.minecraft.client.gui.screens.options.controls.", "to": "net.minecraft.client.gui.screens.controls.", "when": "<1.21"},
+  {"from": "net.minecraft.client.gui.screens.options.MouseSettingsScreen", "to": "net.minecraft.client.gui.screens.MouseSettingsScreen", "when": "<1.21"}
+]
