@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${author}"],
+  "contact": { "homepage": "${homepage}" },
+  "license": "${license}",
+  "icon": "assets/readablecontrols/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ol1v3.readablecontrols.platform.fabric.FabricEntry"],
+    "client": ["ol1v3.readablecontrols.platform.fabric.FabricClientEntry"]
+  },
+  "mixins": ["readablecontrols.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "minecraft": "${mc_range}",
+    "java": ">=${java}"
+  }
+}
