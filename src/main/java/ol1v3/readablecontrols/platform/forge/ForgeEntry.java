@@ -16,7 +16,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 public final class ForgeEntry implements Platform {
     public ForgeEntry() {
         ReadableControls.init(this);
-        if (isClient()) ReadableControlsClient.init();
+        if (isClient()) ReadableControlsClient.init(new ForgeKeys());
     }
 
     @Override

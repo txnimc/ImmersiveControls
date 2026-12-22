@@ -10,7 +10,7 @@ import net.neoforged.fml.common.Mod;
 @Mod(value = ReadableControls.MOD_ID, dist = Dist.CLIENT)
 public final class NeoForgeClientEntry {
     public NeoForgeClientEntry() {
-        ReadableControlsClient.init();
+        ReadableControlsClient.init(new NeoForgeKeys());
     }
 }
 *///?}
