@@ -30,6 +30,15 @@ final class Draw {
         *///?}
     }
 
+    /** Old versions send every rectangle and line of text on its own, unless they are drawn in here. */
+    static void batched(GuiGraphicsExtractor g, Runnable drawing) {
+        //? if >=26.1 {
+        drawing.run();
+        //?} else {
+        /*g.drawManaged(drawing);
+        *///?}
+    }
+
     static double guiScale() {
         return Minecraft.getInstance().getWindow().getGuiScale();
     }

@@ -256,27 +256,39 @@ final class KeyDialog extends Dialog {
         int left = listScroll.x, right = left + listScroll.contentWidth();
         String keyName = key.getName();
         g.enableScissor(left, listScroll.y, left + listScroll.width, listScroll.y + listScroll.height);
-        // only the lines in view: a modpack has hundreds
-        for (int i = listScroll.offset() / ROW; i < lines.size(); i++) {
-            int top = listScroll.y + i * ROW - listScroll.offset();
-            if (top >= listScroll.y + listScroll.height) break;
-            Line line = lines.get(i);
-            if (line.action() == null) {
-                line.category().draw(g, left + 4, top + 4, right - left - 8, Ui.TEAL);
-                continue;
-            }
-            Actions.Action action = line.action();
-            boolean on = keyName.equals(action.key);
-            g.fill(left, top, right, top + ROW - 1, i == over ? 0xFF26302F : 0x28FFFFFF);
-            g.outline(left + 5, top + 2, 9, 9, on ? Ui.TEAL : i == over ? Ui.WHITE : Ui.GRAY);
-            if (on) g.fill(left + 7, top + 4, left + 12, top + 9, Ui.TEAL);
-            int keyRoom = Math.min(action.keyLabel.width(), (right - left) * 2 / 5);
-            int color = action.key == null ? Ui.DARK_GRAY : actions.uses.conflicting(action.index) ? Ui.RED : on ? Ui.TEAL : Ui.GRAY;
-            action.keyLabel.drawRight(g, right - 5, top + 3, keyRoom, color);
-            action.name.draw(g, left + 19, top + 3, right - left - 32 - keyRoom, i == over ? Ui.TEAL_LIGHT : Ui.WHITE);
-        }
+        // only the lines in view: a modpack has hundreds; first all boxes, then all text
+        int first = listScroll.offset() / ROW;
+        int last = Math.min(lines.size(), (listScroll.offset() + listScroll.height + ROW - 1) / ROW);
+        Draw.batched(g, () -> {
+            for (int i = first; i < last; i++) if (lines.get(i).action() != null) drawLineBox(g, i, left, right, i == over, keyName);
+            for (int i = first; i < last; i++) drawLineText(g, i, left, right, i == over, keyName);
+        });
         g.disableScissor();
         listScroll.drawBar(g, clock, mouseX, mouseY);
+    }
+
+    private void drawLineBox(GuiGraphicsExtractor g, int index, int left, int right, boolean over, String keyName) {
+        int top = listScroll.y + index * ROW - listScroll.offset();
+        boolean on = keyName.equals(lines.get(index).action().key);
+        g.fill(left, top, right, top + ROW - 1, over ? 0xFF26302F : 0x28FFFFFF);
+        int back = over ? 0xFF26302F : 0xFF1C2122;
+        g.fill(left + 5, top + 2, left + 14, top + 11, on ? Ui.TEAL : over ? Ui.WHITE : Ui.GRAY);
+        g.fill(left + 6, top + 3, left + 13, top + 10, back);
+        if (on) g.fill(left + 7, top + 4, left + 12, top + 9, Ui.TEAL);
+    }
+
+    private void drawLineText(GuiGraphicsExtractor g, int index, int left, int right, boolean over, String keyName) {
+        int top = listScroll.y + index * ROW - listScroll.offset();
+        Line line = lines.get(index);
+        Actions.Action action = line.action();
+        if (action == null) {
+            line.category().draw(g, left + 4, top + 4, right - left - 8, Ui.TEAL);
+            return;
+        }
+        int keyRoom = Math.min(action.keyLabel.width(), (right - left) * 2 / 5);
+        int color = action.key == null ? Ui.DARK_GRAY : actions.uses.conflicting(action.index) ? Ui.RED : keyName.equals(action.key) ? Ui.TEAL : Ui.GRAY;
+        action.keyLabel.drawRight(g, right - 5, top + 3, keyRoom, color);
+        action.name.draw(g, left + 19, top + 3, right - left - 32 - keyRoom, over ? Ui.TEAL_LIGHT : Ui.WHITE);
     }
 
     /** What a click on that action would do, or what is wrong on this key. */

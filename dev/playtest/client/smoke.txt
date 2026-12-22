@@ -80,11 +80,11 @@ java modifier jump ALT
 wait 10
 shot dialog_modifier
 java button Done
-java key key.keyboard.k
+java key key.keyboard.u
 wait 5
 java action jump
 java modifier jump ALT
-java state key.keyboard.k one
+java state key.keyboard.u one
 java state key.keyboard.j unused
 java button Done
 
