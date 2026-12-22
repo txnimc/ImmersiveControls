@@ -7,13 +7,13 @@
   "authors": ["${author}"],
   "contact": { "homepage": "${homepage}" },
   "license": "${license}",
-  "icon": "assets/readablecontrols/icon.png",
+  "icon": "assets/immersivecontrols/icon.png",
   "environment": "client",
   "entrypoints": {
-    "main": ["ol1v3.readablecontrols.platform.fabric.FabricEntry"],
-    "client": ["ol1v3.readablecontrols.platform.fabric.FabricClientEntry"]
+    "main": ["ol1v3.immersivecontrols.platform.fabric.FabricEntry"],
+    "client": ["ol1v3.immersivecontrols.platform.fabric.FabricClientEntry"]
   },
-  "mixins": ["readablecontrols.mixins.json"],
+  "mixins": ["immersivecontrols.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader}",
     "minecraft": "${mc_range}",

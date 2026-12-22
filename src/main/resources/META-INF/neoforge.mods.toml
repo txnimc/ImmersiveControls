@@ -8,12 +8,12 @@ version = "${version}"
 displayName = "${name}"
 authors = "${author}"
 displayURL = "${homepage}"
-${icon_key} = "assets/readablecontrols/icon.png"
+${icon_key} = "assets/immersivecontrols/icon.png"
 description = '''${description}'''
 displayTest = "IGNORE_ALL_VERSION"
 
 [[mixins]]
-config = "readablecontrols.mixins.json"
+config = "immersivecontrols.mixins.json"
 
 [[dependencies.${id}]]
 modId = "minecraft"

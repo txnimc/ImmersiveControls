@@ -1,4 +1,4 @@
-# Readable Controls
+# Immersive Controls
 
 A controls screen with a keyboard that shows what every key does.
 
@@ -12,7 +12,7 @@ Options > Controls opens a screen with two pages:
 The game's own keybinds and controls screens are one click away. On NeoForge and Forge keys can be combined with Ctrl,
 Shift or Alt, and conflicts follow the loader's rules.
 
-Client side only. Settings are in `config/readablecontrols-client.toml`: the keyboard layout, and `replace` to keep the
+Client side only. Settings are in `config/immersivecontrols-client.toml`: the keyboard layout, and `replace` to keep the
 game's own Controls screen. Requires [TxniLib](https://modrinth.com/mod/txnilib) (and Fabric API on Fabric).
 
 Built from one source tree for Fabric, NeoForge and Forge across Minecraft versions with

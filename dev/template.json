@@ -3,10 +3,10 @@
   "version": 10,
   "synced": "2026-12-21",
   "tokens": {
-    "package": "ol1v3.readablecontrols",
-    "class": "ReadableControls",
-    "name": "Readable Controls",
-    "id": "readablecontrols"
+    "package": "ol1v3.immersivecontrols",
+    "class": "ImmersiveControls",
+    "name": "Immersive Controls",
+    "id": "immersivecontrols"
   },
   "owned": [
     "buildSrc/**",
